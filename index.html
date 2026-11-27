@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#f0f2f5; font-family:Arial, sans-serif; }
+  .box { background:#fff; padding:32px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.15);
+         width:320px; text-align:center; }
+  input { width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:6px; font-size:15px; }
+  button { width:100%; padding:12px; margin-top:10px; background:#1877f2; color:#fff; border:none;
+           border-radius:6px; font-size:16px; font-weight:bold; cursor:pointer; }
+  button:hover { background:#166fe5; }
+
+  .result { display:none; flex-direction:column; align-items:center; justify-content:center;
+             min-height:100vh; background:#111; color:#fff; text-align:center; }
+  .finger { font-size:40vmin; line-height:1; }
+  h1 { font-size:8vmin; margin:0; padding:0 16px; }
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+  <h2>Log In</h2>
+  <input type="text" id="nameInput" placeholder="Name" required>
+  <input type="password" id="passInput" placeholder="Password" required>
+  <button onclick="doLogin()">Log In</button>
+</div>
+
+<div class="result" id="resultBox">
+  <div class="finger">🖕</div>
+  <h1 id="msg"></h1>
+</div>
+
+<script>
+function doLogin(){
+  const name = document.getElementById('nameInput').value.trim();
+  if(!name) return;
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('resultBox').style.display = 'flex';
+  document.getElementById('msg').textContent = 'Fuck You ' + name;
+}
+</script>
+</body>
+</html>
